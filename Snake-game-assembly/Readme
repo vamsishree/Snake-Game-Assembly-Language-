@@ -1,0 +1,41 @@
+------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------
+How to run:
+1. make
+2. "./snake [LEN_OF_SNAKE] [NUM_OF_APPLES]" or ./snake_start
+3. make clean
+----------------------------------------------------------------------------------------------------------
+Fulfilled requirements:
+1. Fully implemented in AT&T syntax.
+2. No extra features were implemented that were mentioned in the assignment not to do.
+3. All basic requirements were fulfilled like supports number of apples and length of snake configurable.
+4. Snake dies if it hits itself.
+5. Appears in other end if it hits one end.
+6. Snake continues in last direction when uninterrupted.
+7. Starts in middle of board and moves right at first.
+8. No bonus features were implemented.
+9. Snake grows when it eats apples.
+10. Apples are placed at random positions and apples reappear when snake ate.
+----------------------------------------------------------------------------------------------------------
+Expected Grade: We are not clear about this grading criteria, we expect either C or D based on our fulfilled requirements.
+----------------------------------------------------------------------------------------------------------
+Brief description:
+The implementation of this snake game starts by calling the “board_init()”. This function sets up the ncurses environment and the display for the game.
+After board is initiated, the snake is placed at the center to ensure consistent start point in each game.
+The points, Apples, are placed randomly on the board. The helper function, rand_mod(), 
+ensures that the apples are placed within the board by generating random X and Y co-ordinates. 
+
+The games runs on a main continuous loop that keeps listening for user’s keyboard inputs with board_get_key().
+During each tick, the code checks the snake for collisions with itself. If a collision happens, the game_exit() is called and the game is over. 
+If the snake goes through an apple, the length of the snake will be increased by 1, and a new apple is placed at a random place. 
+The board is endless, such that once the snake goes to the end of the board, it comes back to the board from the opposite direction. 
+This functionality is maintained by the function, normalize_idx(). For smoother transition and game experience, a short delay is implemented using sleep().
+
+The main objective of this implementation is using such smaller and reusable helper functions to maintain the assembly implementations and architecture. 
+The implementation uses, simple array based snake_x and snake_y for snake co-ordinates and apple_x and apple_y for apples’ co-ordinates. 
+To maintain smoothness, only the modified blocks of the board are updated, rather than clearing the whole board and re-rendering with the updated board. 
+By using separate, small, and re-usable helper functions, the code is made to be simple, readable, focused on correctness rather than having extra features like scoring, wall collisions, and bonus pointing.
+----------------------------------------------------------------------------------------------------------
+
+
+
